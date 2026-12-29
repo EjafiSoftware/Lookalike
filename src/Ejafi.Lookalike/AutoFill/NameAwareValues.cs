@@ -129,7 +129,7 @@ internal static class NameAwareValues
         };
 
     private static JsonElement CreateJsonObject(Fake fake) =>
-        JsonSerializer.SerializeToElement(new Dictionary<string, string> { [fake.Text.Word()] = fake.Text.Word() });
+        JsonElement.Parse($$"""{"{{fake.Text.Word()}}":"{{fake.Text.Word()}}"}""");
 
     private static Func<Fake, object> Map<TSource, TResult>(Func<Fake, TSource> generate, Func<TSource, TResult> convert)
         where TResult : struct =>
