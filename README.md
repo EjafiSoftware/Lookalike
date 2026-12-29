@@ -82,6 +82,8 @@ output.WriteLine($"seed: {fake.Seed}");
 
 ## Dates and databases
 
+Lookalike doesn't read column limits, so give a member whose text can be too long its own rule, such as `.With(p => p.Description, f => f.Text.Snippet(100))`. [Seeder](https://github.com/EjafiSoftware/Seeder) applies the limits when it fills a database.
+
 Generated dates are UTC and in whole seconds, so they compare equal after a round trip through PostgreSQL or a default MySQL `DATETIME`. A `DateTime` you pass in with `DateTimeKind.Unspecified` is read as UTC. `DateTimeKind.Local` throws `ArgumentException`, because it would produce different data in another time zone.
 
 ## Data that can't reach a real person
