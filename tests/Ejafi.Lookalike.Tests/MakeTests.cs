@@ -1,4 +1,5 @@
 using System.Net.Mail;
+using System.Text.Json;
 
 namespace Ejafi.Lookalike.Tests;
 
@@ -309,6 +310,14 @@ public sealed class MakeTests(ITestOutputHelper output)
         var text = CreateFake().Make<string>();
 
         text.Should().NotBeNullOrEmpty();
+    }
+
+    [Fact]
+    public void Make_CreatesJsonObject_WhenTypeIsJsonElement()
+    {
+        var json = CreateFake().Make<JsonElement>();
+
+        json.ValueKind.Should().Be(JsonValueKind.Object);
     }
 
     [Fact]

@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
+using System.Text.Json;
 
 namespace Ejafi.Lookalike.AutoFill;
 
@@ -123,8 +124,12 @@ internal static class NameAwareValues
             _ when type == typeof(Guid) => fake => fake.Random.Guid(),
             _ when type == typeof(Uri) => fake => new Uri(fake.Internet.UrlWithPath()),
             _ when type == typeof(byte[]) => fake => fake.Random.Bytes(fake.Random.Int(8, 32)),
+            _ when type == typeof(JsonElement) => fake => CreateJsonObject(fake),
             _ => null,
         };
+
+    private static JsonElement CreateJsonObject(Fake fake) =>
+        JsonElement.Parse($$"""{"{{fake.Text.Word()}}":"{{fake.Text.Word()}}"}""");
 
     private static Func<Fake, object> Map<TSource, TResult>(Func<Fake, TSource> generate, Func<TSource, TResult> convert)
         where TResult : struct =>
